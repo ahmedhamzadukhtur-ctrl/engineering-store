@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#080d18">
+  <meta name="description" content="متجر متخصص بالإلكترونيات والمشاريع الهندسية وقطع Arduino و ESP32 والحساسات.">
+  <title>نواة | متجر الإلكترونيات والهندسة</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="ambient ambient-one"></div><div class="ambient ambient-two"></div>
+  <header class="topbar">
+    <a class="brand" href="#"><span class="brand-mark">N</span><span><b>نواة</b><small>ENGINEERING STORE</small></span></a>
+    <nav class="desktop-nav"><a href="#home">الرئيسية</a><a href="#categories">الأقسام</a><a href="#products">المنتجات</a><a href="#projects">المشاريع الهندسية</a></nav>
+    <div class="header-actions"><button class="icon-button" id="themeToggle" aria-label="تبديل المظهر">☼</button><button class="cart-button" id="cartOpen">السلة <span id="cartCount">0</span></button><a class="admin-link" href="admin.html">الإدارة ↗</a></div>
+  </header>
+  <main>
+    <section class="hero section-wrap" id="home">
+      <div class="hero-copy"><span class="eyebrow"><i></i> عالم الإلكترونيات بين يديك</span><h1>حوّل أفكارك<br>إلى <em>واقع هندسي.</em></h1><p>مكوّنات إلكترونية، وحدات تحكم، حساسات، وأدوات المشاريع الهندسية — كل ما تحتاجه لتصنع شيئاً استثنائياً.</p><div class="hero-actions"><a class="primary-button" href="#products">اكتشف المنتجات <span>←</span></a><a class="text-button" href="#categories">تصفح الأقسام</a></div><div class="hero-stats"><div><b>8</b><span>أقسام رئيسية</span></div><div><b>∞</b><span>أفكار ومشاريع</span></div><div><b>24/7</b><span>تصفح المتجر</span></div></div></div>
+      <div class="hero-visual"><div class="orbit orbit-a"></div><div class="orbit orbit-b"></div><div class="chip-scene"><div class="chip-lines"></div><div class="chip-core"><span>µ</span><small>ENGINEER<br>YOUR IDEAS</small></div><i class="pin p1"></i><i class="pin p2"></i><i class="pin p3"></i><i class="pin p4"></i></div><div class="float-card float-top"><span class="float-icon">⌁</span><span><b>Precision</b><small>مكوّنات دقيقة</small></span></div><div class="float-card float-bottom"><span class="float-icon">⌘</span><span><b>Build anything</b><small>ابدأ مشروعك الآن</small></span></div><div class="hero-glow"></div></div>
+    </section>
+    <section class="trust-strip"><span>ARDUINO</span><span>ESP32</span><span>SENSORS</span><span>ROBOTICS</span><span>POWER SYSTEMS</span><span>IoT</span></section>
+    <section class="section-wrap section-block" id="categories"><div class="section-heading"><div><span class="eyebrow">EXPLORE BY CATEGORY</span><h2>تصفّح <em>الأقسام</em></h2><p>اختَر المجال وابدأ باكتشاف القطع المناسبة لمشروعك.</p></div><span class="heading-mark">01 / 08</span></div><div class="category-grid" id="categoryGrid"><div class="loading-card">جارٍ تحميل الأقسام...</div></div></section>
+    <section class="section-wrap section-block" id="products"><div class="section-heading"><div><span class="eyebrow">THE COMPONENTS</span><h2>منتجات <em>المتجر</em></h2><p>المنتجات المنشورة والمتاحة للعرض تظهر هنا.</p></div><a class="text-button" href="#products">عرض الكل ←</a></div><div class="toolbar"><label class="search-box"><span>⌕</span><input id="searchInput" type="search" placeholder="ابحث عن قطعة أو موديل..."></label><select id="categoryFilter"><option value="">كل الأقسام</option></select></div><div class="product-grid" id="productGrid"><div class="loading-card">جارٍ تحميل المنتجات...</div></div><p class="empty-note" id="productEmpty" hidden>لا توجد منتجات منشورة حالياً. ستظهر المنتجات هنا بعد إضافتها من لوحة الإدارة.</p></section>
+    <section class="project-banner section-wrap" id="projects"><div><span class="eyebrow">ENGINEERING PROJECTS</span><h2>مشروعك القادم<br><em>يبدأ من هنا.</em></h2><p>استكشف أفكار المشاريع ومكوّناتها ومواردها التعليمية عند تفعيل قسم المشاريع.</p><a class="primary-button" href="admin.html">إدارة محتوى المتجر <span>←</span></a></div><div class="project-art"><div class="project-ring"></div><div class="project-cube">⌬</div><span class="art-label">IDEA → PROTOTYPE → REALITY</span></div></section>
+  </main>
+  <footer><a class="brand" href="#"><span class="brand-mark">N</span><span><b>نواة</b><small>ENGINEERING STORE</small></span></a><p>مساحتك لاكتشاف الإلكترونيات وصناعة الأفكار.</p><span>© <span id="year"></span> Nawa Engineering Store</span></footer>
+  <div class="overlay" id="cartOverlay"><aside class="side-panel"><div class="panel-head"><h3>سلة التسوق</h3><button class="close-button" id="cartClose">✕</button></div><div id="cartItems" class="cart-items"></div><div class="cart-total"><span>المجموع</span><b id="cartTotal">0 د.ع</b></div><button class="primary-button full-button" id="checkoutButton">إتمام الطلب</button><p class="fine-print">يتم تأكيد السعر والتوفر قبل إرسال الطلب.</p></aside></div>
+  <div class="toast" id="toast"></div>
+  <script src="config.js"></script><script src="app.js"></script>
+</body>
+</html>
