@@ -52,10 +52,10 @@ function renderProducts(){
   $("productGrid").querySelectorAll("[data-add]").forEach(btn=>btn.addEventListener("click",()=>addToCart(btn.dataset.add)));
 }
 function addToCart(id){const p=state.products.find(x=>String(x.id)===String(id));if(!p)return;const item=state.cart.find(x=>String(x.id)===String(id));if(item)item.quantity++;else state.cart.push({id:p.id,name:getField(p,["name_ar","title_ar","name","title"],"منتج"),price:Number(getField(p,["sale_price","price"],0))||0,quantity:1});saveCart();showToast("تمت إضافة المنتج إلى السلة");}
-function saveCart(){localStorage.setItem("nawa-cart",JSON.stringify(state.cart));$("cartCount").textContent=state.cart.reduce((a,b)=>a+b.quantity,0);renderCart();}
+function saveCart(){localStorage.setItem("nawa-cart",JSON.stringify(state.cart));$("cartCount").textContent=state.cart.reduce((a,b)=>a+b.quantity,0);if($("mobileCartCount"))$("mobileCartCount").textContent=state.cart.reduce((a,b)=>a+b.quantity,0);renderCart();}
 function renderCart(){$("cartItems").innerHTML=state.cart.length?state.cart.map((x,i)=>'<div class="cart-row"><span>'+escapeHTML(x.name)+' × '+x.quantity+'</span><span>'+formatPrice(x.price*x.quantity)+' <button data-remove="'+i+'">حذف</button></span></div>').join(""):'<p class="empty-note">سلتك فارغة حالياً.</p>';$("cartTotal").textContent=formatPrice(state.cart.reduce((a,b)=>a+b.price*b.quantity,0));$("cartItems").querySelectorAll("[data-remove]").forEach(b=>b.addEventListener("click",()=>{state.cart.splice(Number(b.dataset.remove),1);saveCart();}));}
 function openCart(open){$("cartOverlay").classList.toggle("open",open);}
-$("cartOpen").addEventListener("click",()=>openCart(true));$("cartClose").addEventListener("click",()=>openCart(false));$("cartOverlay").addEventListener("click",e=>{if(e.target===$("cartOverlay"))openCart(false);});
+$("cartOpen").addEventListener("click",()=>openCart(true));if($("mobileCartOpen"))$("mobileCartOpen").addEventListener("click",()=>openCart(true));$("cartClose").addEventListener("click",()=>openCart(false));$("cartOverlay").addEventListener("click",e=>{if(e.target===$("cartOverlay"))openCart(false);});
 $("searchInput").addEventListener("input",renderProducts);$("categoryFilter").addEventListener("change",renderProducts);
 $("themeToggle").addEventListener("click",()=>{document.body.classList.toggle("light");localStorage.setItem("nawa-theme",document.body.classList.contains("light")?"light":"dark");});
 if(localStorage.getItem("nawa-theme")==="light")document.body.classList.add("light");
